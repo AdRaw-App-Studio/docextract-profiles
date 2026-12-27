@@ -1,0 +1,542 @@
+# irctc_ticket: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: irctc_ticket
+  description: 'IRCTC e-ticket (Electronic Reservation Slip, ERS): journey, passengers, fare and Indian
+    Railways GST details.'
+  created: '2026-12-26T23:28:28'
+  builder: DocExtract 1.2.1 (AdRaw App Studio)
+  sample_file: ticket.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 2
+  page_size: [612.0, 792.0]
+  keywords:
+  - Electronic Reservation Slip (ERS)
+  - Booked From
+  - Start Date*
+  - Departure*
+  - Arrival*
+  - PNR
+  - Train No./Name
+  - Quota
+  - Booking Date
+  - Passenger Details
+  - Booking Status
+  - Current Status
+  - 'Transaction ID:'
+  - Payment Details
+  - Ticket Fare
+  - IRCTC Convenience Fee (Incl. of GST)
+  - Total Fare (all inclusive)
+  - 'Indian Railways GST Details:'
+  - 'SAC Code:'
+  - 'Taxable Value:'
+  - 'Total Tax:'
+  - 'Place of Supply:'
+  min_score: 0.6
+  custom_keywords: true
+fields:
+- name: pnr
+  page: 1
+  type: text
+  required: true
+  pattern: \d{10}
+  anchor:
+    text: PNR
+    bbox: [76.3, 172.4, 95.0, 184.3]
+    part: false
+  region: [38.0, 188.0, 205.0, 204.5]
+  region_offset: [-38.3, 15.6, 128.7, 32.1]
+  runs_on: false
+  under: ''
+- name: transaction_id
+  page: 1
+  type: text
+  required: true
+  pattern: \d{12,18}
+  anchor:
+    text: 'Transaction ID:'
+    bbox: [31.3, 315.4, 95.4, 324.7]
+    part: false
+  region: [97.0, 313.0, 260.0, 327.0]
+  region_offset: [65.7, -2.4, 228.7, 11.6]
+  runs_on: false
+  under: ''
+- name: booking_date
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: Booking Date
+    bbox: [498.2, 209.2, 559.8, 221.0]
+    part: false
+  region: [474.0, 223.0, 526.5, 237.0]
+  region_offset: [-24.2, 13.8, 28.3, 27.8]
+- name: booking_time
+  page: 1
+  type: time
+  required: true
+  pattern: null
+  anchor:
+    text: Booking Date
+    bbox: [498.2, 209.2, 559.8, 221.0]
+    part: false
+  region: [526.5, 223.0, 564.0, 237.0]
+  region_offset: [28.3, 13.8, 65.8, 27.8]
+- name: train
+  page: 1
+  type: text
+  required: true
+  pattern: \d{5}\s*/\s*.+
+  anchor:
+    text: Train No./Name
+    bbox: [270.0, 172.4, 344.2, 184.7]
+    part: false
+  region: [208.0, 188.0, 406.0, 205.0]
+  region_offset: [-62.0, 15.6, 136.0, 32.6]
+  runs_on: false
+  under: ''
+- name: travel_class
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Class
+    bbox: [517.7, 171.7, 540.0, 184.7]
+    part: false
+  region: [410.0, 188.0, 592.0, 205.0]
+  region_offset: [-107.7, 16.3, 74.3, 33.3]
+  runs_on: false
+  under: ''
+- name: quota
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Quota
+    bbox: [71.3, 209.2, 99.4, 220.7]
+    part: false
+  region: [38.0, 222.5, 205.0, 238.0]
+  region_offset: [-33.3, 13.3, 133.7, 28.8]
+  runs_on: false
+  under: ''
+- name: distance
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Distance
+    bbox: [288.0, 208.8, 326.9, 220.0]
+    part: false
+  region: [208.0, 223.0, 406.0, 238.0]
+  region_offset: [-80.0, 14.2, 118.0, 29.2]
+  runs_on: false
+  under: ''
+- name: booked_from
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Booked From
+    bbox: [77.8, 110.9, 138.2, 122.8]
+    part: false
+  region: [38.0, 133.5, 205.0, 150.0]
+  region_offset: [-39.8, 22.6, 127.2, 39.1]
+  runs_on: false
+  under: Start Date*
+- name: start_date
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: Start Date*
+    bbox: [49.7, 152.6, 103.0, 164.5]
+    part: false
+  region: [105.0, 151.5, 205.0, 166.5]
+  region_offset: [55.3, -1.1, 155.3, 13.9]
+- name: boarding_at
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Departure*
+    bbox: [232.9, 151.6, 288.4, 165.2]
+    part: false
+  region: [208.0, 133.5, 406.0, 150.0]
+  region_offset: [-24.9, -18.1, 173.1, -1.6]
+  runs_on: false
+  under: Departure*
+- name: departure_date
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: Departure*
+    bbox: [232.9, 151.6, 288.4, 165.2]
+    part: false
+  region: [321.0, 151.5, 404.0, 166.5]
+  region_offset: [88.1, -0.1, 171.1, 14.9]
+- name: departure_time
+  page: 1
+  type: time
+  required: true
+  pattern: null
+  anchor:
+    text: Departure*
+    bbox: [232.9, 151.6, 288.4, 165.2]
+    part: false
+  region: [290.0, 151.5, 321.0, 166.5]
+  region_offset: [57.1, -0.1, 88.1, 14.9]
+- name: destination
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Arrival*
+    bbox: [441.4, 152.6, 477.7, 164.5]
+    part: false
+  region: [410.0, 133.5, 592.0, 150.0]
+  region_offset: [-31.4, -19.1, 150.6, -2.6]
+  runs_on: false
+  under: Arrival*
+- name: arrival_date
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: Arrival*
+    bbox: [441.4, 152.6, 477.7, 164.5]
+    part: false
+  region: [510.5, 151.5, 590.0, 166.5]
+  region_offset: [69.1, -1.1, 148.6, 13.9]
+- name: arrival_time
+  page: 1
+  type: time
+  required: true
+  pattern: null
+  anchor:
+    text: Arrival*
+    bbox: [441.4, 152.6, 477.7, 164.5]
+    part: false
+  region: [480.0, 151.5, 510.5, 166.5]
+  region_offset: [38.6, -1.1, 69.1, 13.9]
+- name: passengers
+  page: 1
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: '# Name Age Gender Booking Status Current Status'
+    bbox: [29.9, 257.4, 503.3, 270.4]
+  region: [28.0, 255.5, 592.0, 290.0]
+  region_offset: [-1.9, -1.9, 562.1, 32.6]
+  columns:
+  - name: sl_no
+    x0: -1.9
+    x1: 12.1
+    type: text
+  - name: name
+    x0: 12.1
+    x1: 130.1
+    type: text
+  - name: age
+    x0: 130.1
+    x1: 168.1
+    type: number
+  - name: gender
+    x0: 168.1
+    x1: 228.1
+    type: text
+  - name: booking_status
+    x0: 228.1
+    x1: 380.1
+    type: text
+  - name: current_status
+    x0: 380.1
+    x1: 562.1
+    type: text
+  stop_words:
+  - 'Acronyms:'
+  - 'Transaction ID:'
+  - Payment Details
+- name: ticket_fare
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Ticket Fare
+    bbox: [32.0, 367.6, 74.2, 378.4]
+    part: false
+  region: [262.0, 366.5, 380.0, 380.5]
+  region_offset: [230.0, -1.1, 348.0, 12.9]
+  runs_on: false
+  twins: 1
+- name: convenience_fee
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: IRCTC Convenience Fee (Incl. of GST)
+    bbox: [35.3, 382.7, 175.7, 393.1]
+    part: false
+  region: [262.0, 381.0, 380.0, 395.0]
+  region_offset: [226.7, -1.7, 344.7, 12.3]
+  runs_on: false
+  twins: 1
+- name: insurance_premium
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: Travel Insurance Premium (Incl. of GST)
+    bbox: [32.0, 397.1, 186.1, 407.5]
+    part: false
+  region: [262.0, 395.0, 380.0, 409.5]
+  region_offset: [230.0, -2.1, 348.0, 12.4]
+  runs_on: false
+  twins: 1
+- name: total_fare
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Fare (all inclusive)
+    bbox: [32.0, 411.8, 123.1, 421.6]
+    part: false
+  region: [262.0, 409.5, 380.0, 424.0]
+  region_offset: [230.0, -2.3, 348.0, 12.2]
+  runs_on: false
+  twins: 1
+- name: gst_invoice_no
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Invoice Number:'
+    bbox: [34.2, 649.1, 91.1, 658.4]
+    part: false
+  region: [140.0, 647.0, 250.0, 660.0]
+  region_offset: [105.8, -2.1, 215.8, 10.9]
+  runs_on: false
+  under: ''
+- name: sac_code
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'SAC Code:'
+    bbox: [31.7, 676.8, 68.0, 687.6]
+    part: false
+  region: [140.0, 675.0, 250.0, 689.0]
+  region_offset: [108.3, -1.8, 218.3, 12.2]
+  runs_on: false
+  under: ''
+- name: supplier_gstin
+  page: 1
+  type: text
+  required: true
+  pattern: \d{2}[A-Z0-9]{13}
+  anchor:
+    text: 'SAC Code:'
+    bbox: [31.7, 676.8, 68.0, 687.6]
+    part: false
+  region: [360.0, 676.0, 500.0, 689.0]
+  region_offset: [328.3, -0.8, 468.3, 12.2]
+  runs_on: false
+  under: ''
+- name: recipient_gstin
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Recipient Information:'
+    bbox: [32.0, 692.6, 114.8, 702.4]
+    part: false
+  region: [140.0, 704.0, 250.0, 717.5]
+  region_offset: [108.0, 11.4, 218.0, 24.9]
+  runs_on: false
+- name: recipient_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Recipient Information:'
+    bbox: [32.0, 692.6, 114.8, 702.4]
+    part: false
+  region: [140.0, 717.5, 250.0, 731.0]
+  region_offset: [108.0, 24.9, 218.0, 38.4]
+  runs_on: false
+- name: recipient_address
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 'Recipient Information:'
+    bbox: [32.0, 692.6, 114.8, 702.4]
+    part: false
+  region: [360.0, 717.5, 592.0, 731.0]
+  region_offset: [328.0, 24.9, 560.0, 38.4]
+  runs_on: false
+  under: ''
+- name: taxable_value
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 'Taxable Value:'
+    bbox: [31.3, 733.3, 80.3, 742.7]
+    part: false
+  region: [140.0, 731.0, 250.0, 745.0]
+  region_offset: [108.7, -2.3, 218.7, 11.7]
+  runs_on: false
+  twins: 1
+- name: cgst_rate
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'CGST Rate:'
+    bbox: [31.7, 745.9, 70.6, 757.1]
+    part: false
+  region: [140.0, 745.0, 250.0, 758.5]
+  region_offset: [108.3, -0.9, 218.3, 12.6]
+  runs_on: false
+  twins: 1
+- name: cgst_amount
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'CGST Amount:'
+    bbox: [254.2, 746.6, 306.0, 756.4]
+    part: false
+  region: [360.0, 745.0, 500.0, 758.5]
+  region_offset: [105.8, -1.6, 245.8, 11.9]
+  runs_on: false
+  twins: 1
+- name: sgst_rate
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'SGST/UGST Rate:'
+    bbox: [31.7, 760.3, 92.9, 769.7]
+    part: false
+  region: [140.0, 758.5, 250.0, 772.0]
+  region_offset: [108.3, -1.8, 218.3, 11.7]
+  runs_on: false
+  twins: 1
+- name: sgst_amount
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'SGST/UGST Amount:'
+    bbox: [253.8, 760.3, 328.3, 769.7]
+    part: false
+  region: [360.0, 758.5, 500.0, 772.0]
+  region_offset: [106.2, -1.8, 246.2, 11.7]
+  runs_on: false
+  twins: 1
+- name: igst_rate
+  page: 2
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'IGST Rate:'
+    bbox: [32.0, 14.4, 68.0, 24.1]
+    part: false
+  region: [140.0, 12.0, 250.0, 26.5]
+  region_offset: [108.0, -2.4, 218.0, 12.1]
+  runs_on: false
+  twins: 1
+- name: igst_amount
+  page: 2
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 'IGST Amount:'
+    bbox: [256.3, 15.1, 303.5, 23.8]
+    part: false
+  region: [360.0, 12.0, 500.0, 26.5]
+  region_offset: [103.7, -3.1, 243.7, 11.4]
+  runs_on: false
+  twins: 1
+- name: total_tax
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 'Total Tax:'
+    bbox: [31.3, 28.1, 65.9, 38.2]
+    part: false
+  region: [140.0, 26.5, 250.0, 39.5]
+  region_offset: [108.7, -1.6, 218.7, 11.4]
+  runs_on: false
+  twins: 1
+- name: place_of_supply
+  page: 2
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Place of Supply:'
+    bbox: [31.0, 40.7, 89.3, 50.8]
+    part: false
+  region: [92.0, 40.0, 131.0, 52.5]
+  region_offset: [61.0, -0.7, 100.0, 11.8]
+  runs_on: true
+  under: ''
+- name: supplier_state
+  page: 2
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'State Name/Code of Supplier:'
+    bbox: [133.2, 40.7, 244.1, 50.8]
+    part: false
+  region: [248.0, 40.0, 400.0, 52.5]
+  region_offset: [114.8, -0.7, 266.8, 11.8]
+  runs_on: false
+  under: ''
+options:
+  multi_form: true
+  number_style: dot
+  auto_checks: true
+checks:
+- total_fare = ticket_fare + convenience_fee + insurance_premium
+- total_tax = cgst_amount + sgst_amount + igst_amount
+- count(passengers) >= 1
+- booking_date <= departure_date
+- departure_date <= arrival_date
+- unique pnr
+auto_confirmed: []

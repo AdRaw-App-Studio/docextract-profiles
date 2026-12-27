@@ -1,0 +1,282 @@
+# nps_tier1_govt_protean: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: nps_tier1_govt_protean
+  description: 'NPS Transaction Statement, Tier I, government sector (DDO/PAO), from the Protean CRA site:
+    subscriber details, investment summary, scheme-wise holdings and contributions.'
+  created: '2026-11-15T16:35:59'
+  builder: DocExtract 1.0.2 (AdRaw App Studio)
+  sample_file: nps_tier1_govt_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 5
+  page_size: [595.3, 841.9]
+  keywords:
+  - NPS TRANSACTION STATEMENT
+  - 'Statement Generation Date:'
+  - PRAN
+  - Registration Date
+  - Subscriber Name
+  - Tier I Status
+  - DDO Registration No
+  - DDO Name
+  - PAO Registration No
+  - 'Scheme Choice :'
+  - (A)
+  - No of Contributions
+  - (B)
+  - (C)
+  - D=(A-B)+C
+  - (XIRR)
+  - Particulars Scheme wise Value of your Total Units ( U ) NAV ( N )
+  - Date Particulars Uploaded By
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: statement_period
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: NPS TRANSACTION STATEMENT
+    bbox: [394.6, 73.6, 554.4, 84.6]
+  region: [367.0, 84.1, 573.0, 99.1]
+  region_offset: [-27.6, 10.5, 178.4, 25.5]
+- name: generated_on
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Statement Generation Date:'
+    bbox: [379.7, 101.0, 471.3, 108.7]
+  region: [472.3, 99.5, 578.0, 115.5]
+  region_offset: [92.6, -1.5, 198.3, 14.5]
+- name: pran
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PRAN
+    bbox: [36.2, 149.0, 53.2, 155.7]
+  region: [137.0, 147.5, 298.0, 163.5]
+  region_offset: [100.8, -1.5, 261.8, 14.5]
+- name: registration_date
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Registration Date
+    bbox: [302.5, 149.0, 351.9, 155.7]
+  region: [375.0, 147.5, 573.0, 163.5]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: subscriber_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Subscriber Name
+    bbox: [36.2, 161.8, 85.3, 168.4]
+  region: [137.0, 160.3, 298.0, 176.3]
+  region_offset: [100.8, -1.5, 261.8, 14.5]
+- name: tier1_status
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Tier I Status
+    bbox: [302.5, 161.8, 336.7, 168.4]
+  region: [375.0, 160.3, 573.0, 176.3]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: ddo_registration_no
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: DDO Registration No
+    bbox: [302.5, 200.8, 361.9, 207.4]
+  region: [375.0, 199.3, 573.0, 215.3]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: ddo_name
+  page: 1
+  type: multiline
+  required: false
+  pattern: null
+  anchor:
+    text: DDO Name
+    bbox: [302.5, 213.4, 333.6, 220.0]
+  region: [375.0, 211.9, 573.0, 230.9]
+  region_offset: [72.5, -1.5, 270.5, 17.5]
+- name: pao_registration_no
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PAO Registration No
+    bbox: [302.5, 273.1, 361.5, 279.8]
+  region: [375.0, 271.6, 573.0, 287.6]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: scheme_choice
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Scheme Choice :'
+    bbox: [234.5, 485.5, 282.6, 492.2]
+  region: [283.6, 484.0, 563.0, 500.0]
+  region_offset: [49.1, -1.5, 328.5, 14.5]
+- name: holdings_value
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (A)
+    bbox: [65.9, 647.8, 74.1, 654.4]
+  region: [35.0, 653.9, 115.0, 677.9]
+  region_offset: [-30.9, 6.2, 49.1, 30.2]
+- name: no_of_contributions
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: No of Contributions
+    bbox: [121.3, 630.4, 177.3, 637.0]
+  region: [97.0, 636.5, 188.0, 690.5]
+  region_offset: [-24.3, 6.2, 66.7, 60.2]
+- name: total_contribution
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (B)
+    bbox: [217.4, 647.8, 225.6, 654.4]
+  region: [187.0, 653.9, 265.0, 677.9]
+  region_offset: [-30.4, 6.2, 47.6, 30.2]
+- name: total_withdrawal
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (C)
+    bbox: [293.4, 647.8, 301.6, 654.4]
+  region: [263.0, 653.9, 343.0, 677.9]
+  region_offset: [-30.4, 6.2, 49.6, 30.2]
+- name: notional_gain
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: D=(A-B)+C
+    bbox: [358.8, 647.8, 389.0, 654.4]
+  region: [341.0, 653.9, 415.0, 677.9]
+  region_offset: [-17.8, 6.2, 56.2, 30.2]
+- name: xirr
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: (XIRR)
+    bbox: [440.5, 630.4, 458.7, 637.0]
+  region: [497.0, 616.9, 568.0, 652.9]
+  region_offset: [56.5, -13.5, 127.5, 22.5]
+- name: schemes
+  page: 2
+  type: table
+  required: false
+  pattern: null
+  anchor:
+    text: Particulars Scheme wise Value of your Total Units ( U ) NAV ( N )
+    bbox: [118.0, 98.9, 532.4, 106.6]
+  region: [116.0, 96.9, 548.0, 163.6]
+  region_offset: [-2.0, -2.0, 430.0, 64.7]
+  columns:
+  - name: particulars
+    x0: -2.0
+    x1: 135.1
+    type: text
+  - name: scheme_wise_value_of_your
+    x0: 135.1
+    x1: 268.2
+    type: number
+  - name: total_units_u
+    x0: 268.2
+    x1: 357.0
+    type: number
+  - name: nav_n
+    x0: 357.0
+    x1: 430.0
+    type: number
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+- name: contributions
+  page: 2
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: Date Particulars Uploaded By
+    bbox: [46.3, 280.1, 324.9, 286.7]
+  region: [44.3, 278.1, 565.0, 309.6]
+  region_offset: [-2.0, -2.0, 518.7, 29.5]
+  columns:
+  - name: date
+    x0: -7.3
+    x1: 28.7
+    type: date
+  - name: particulars
+    x0: 28.7
+    x1: 171.7
+    type: text
+  - name: uploaded_by
+    x0: 171.7
+    x1: 348.7
+    type: text
+  - name: employee_contribution
+    x0: 348.7
+    x1: 405.7
+    type: number
+  - name: employer_contribution
+    x0: 405.7
+    x1: 461.7
+    type: number
+  - name: total
+    x0: 461.7
+    x1: 519.7
+    type: number
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+options:
+  multi_form: true
+checks:
+- notional_gain = holdings_value - total_contribution + total_withdrawal within 1
+- sum(contributions.employee_contribution) + sum(contributions.employer_contribution) = sum(contributions.total)

@@ -1,0 +1,602 @@
+# itr1_sahaj_filed_return: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: itr1_sahaj_filed_return
+  description: 'ITR-1 (SAHAJ) return as downloaded from the e-filing portal after filing: general information,
+    salary, other sources, deductions, tax computation, taxes paid, refund, bank and TDS schedules.'
+  created: '2026-11-15T12:28:44'
+  builder: DocExtract 1.0.2 (AdRaw App Studio)
+  sample_file: itr1_filed_return_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 11
+  page_size: [595.0, 842.0]
+  keywords:
+  - 'Acknowledgement Number :'
+  - 'Date of Filing :'
+  - PAN
+  - First Name
+  - Last Name
+  - Date of Birth
+  - Filed u/s
+  - Nature of employment
+  - Gross Salary (ia + ib + ic)
+  - Salary as per section 17(1)
+  - Less allowances to the extent exempt u/s 10
+  - Net Salary (i - ii)
+  - Deductions u/s 16 (iva + ivb + ivc)
+  - Standard deduction u/s 16(ia)
+  - Professional tax u/s 16(iii)
+  - Income chargeable under the head 'Salaries'
+  - Income from Other Sources
+  - Gross Total Income
+  - 80C - Life insurance premium,
+  - 80CCD(1B) -Contribution
+  - 80CCD(2) - Contribution
+  - 80D Deduction in respect of Health
+  - 80TTA - Interest on savings
+  - Total deductions
+  - Total Income
+  - Tax payable on total income
+  - Rebate u/s 87A
+  - Tax payable after Rebate
+  - Health and education Cess
+  - Relief u/s 89
+  - Interest u/s 234A
+  - Interest u/s 234B
+  - Interest u/s 234C
+  - Fee u/s 234F
+  - Total Tax, Fee and Interest
+  - Total Advance Tax Paid
+  - Total Self-Assessment Tax Paid
+  - Total TDS Claimed
+  - Total TCS Claimed
+  - Total Taxes Paid
+  - Amount payable
+  - Refund
+  - IFS Code of the Bank Name of the Bank Account Number Type of account
+  - Sl. TAN of the Deductor Name of Deductor Income chargeable under Total tax deducted
+  - Total
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: ack_number
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Acknowledgement Number :'
+    bbox: [30.9, 45.6, 144.1, 53.8]
+  region: [145.1, 44.1, 303.0, 60.1]
+  region_offset: [114.2, -1.5, 272.1, 14.5]
+- name: date_of_filing
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Date of Filing :'
+    bbox: [451.4, 45.6, 510.6, 53.8]
+  region: [511.6, 44.1, 588.0, 60.1]
+  region_offset: [60.3, -1.5, 136.6, 14.5]
+- name: pan
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PAN
+    bbox: [48.0, 161.1, 62.4, 169.4]
+  region: [25.0, 168.9, 171.0, 183.9]
+  region_offset: [-23.0, 7.8, 123.0, 22.8]
+- name: first_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: First Name
+    bbox: [188.0, 161.1, 226.6, 169.4]
+  region: [165.0, 168.9, 303.0, 183.9]
+  region_offset: [-23.0, 7.8, 115.0, 22.8]
+- name: last_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Last Name
+    bbox: [452.6, 161.1, 490.4, 169.4]
+  region: [429.0, 168.9, 581.0, 183.9]
+  region_offset: [-23.6, 7.8, 128.4, 22.8]
+- name: date_of_birth
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: Date of Birth
+    bbox: [48.0, 182.4, 93.3, 190.6]
+  region: [25.0, 190.1, 171.0, 205.1]
+  region_offset: [-23.0, 7.8, 123.0, 22.8]
+- name: filed_us
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Filed u/s
+    bbox: [52.5, 413.7, 82.2, 421.9]
+  region: [297.0, 412.2, 581.0, 428.2]
+  region_offset: [244.5, -1.5, 528.5, 14.5]
+- name: nature_of_employment
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Nature of employment
+    bbox: [52.5, 456.2, 132.8, 464.5]
+  region: [297.0, 454.7, 581.0, 470.7]
+  region_offset: [244.5, -1.5, 528.5, 14.5]
+- name: gross_salary
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Gross Salary (ia + ib + ic)
+    bbox: [109.3, 118.1, 201.2, 126.4]
+  region: [477.0, 116.6, 581.0, 132.6]
+  region_offset: [367.7, -1.5, 471.7, 14.5]
+- name: salary_17_1
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Salary as per section 17(1)
+    bbox: [109.8, 140.7, 205.4, 149.0]
+  region: [397.0, 139.2, 482.0, 155.2]
+  region_offset: [287.2, -1.5, 372.2, 14.5]
+- name: exempt_allowances
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Less allowances to the extent exempt u/s 10
+    bbox: [109.3, 204.1, 268.3, 212.4]
+  region: [477.0, 202.6, 581.0, 218.6]
+  region_offset: [367.7, -1.5, 471.7, 14.5]
+- name: net_salary
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Net Salary (i - ii)
+    bbox: [109.3, 274.1, 167.0, 282.4]
+  region: [477.0, 272.6, 581.0, 288.6]
+  region_offset: [367.7, -1.5, 471.7, 14.5]
+- name: deductions_16
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Deductions u/s 16 (iva + ivb + ivc)
+    bbox: [109.3, 296.3, 233.2, 304.5]
+  region: [477.0, 294.8, 581.0, 310.8]
+  region_offset: [367.7, -1.5, 471.7, 14.5]
+- name: standard_deduction
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Standard deduction u/s 16(ia)
+    bbox: [134.6, 318.9, 240.4, 327.1]
+  region: [417.0, 317.4, 503.0, 333.4]
+  region_offset: [282.4, -1.5, 368.4, 14.5]
+- name: professional_tax
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Professional tax u/s 16(iii)
+    bbox: [134.6, 363.2, 226.5, 371.4]
+  region: [417.0, 361.7, 503.0, 377.7]
+  region_offset: [282.4, -1.5, 368.4, 14.5]
+- name: income_salaries
+  page: 2
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Income chargeable under the head 'Salaries'
+    bbox: [109.3, 385.8, 268.4, 394.0]
+  region: [477.0, 384.3, 581.0, 400.3]
+  region_offset: [367.7, -1.5, 471.7, 14.5]
+- name: income_other_sources
+  page: 3
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Income from Other Sources
+    bbox: [76.1, 115.9, 173.9, 124.2]
+  region: [477.0, 114.4, 581.0, 130.4]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: gross_total_income
+  page: 3
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Gross Total Income
+    bbox: [76.1, 379.6, 144.5, 387.8]
+  region: [477.0, 378.1, 581.0, 394.1]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: ded_80c
+  page: 4
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 80C - Life insurance premium,
+    bbox: [75.7, 125.2, 182.9, 133.5]
+  region: [477.0, 123.7, 581.0, 139.7]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: ded_80ccd_1b
+  page: 4
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 80CCD(1B) -Contribution
+    bbox: [75.7, 236.9, 163.7, 245.1]
+  region: [477.0, 235.4, 581.0, 251.4]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: ded_80ccd_2
+  page: 4
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 80CCD(2) - Contribution
+    bbox: [75.7, 272.8, 161.1, 281.0]
+  region: [477.0, 271.3, 581.0, 287.3]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: ded_80d
+  page: 4
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 80D Deduction in respect of Health
+    bbox: [75.7, 304.7, 200.7, 312.9]
+  region: [477.0, 303.2, 581.0, 319.2]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: ded_80tta
+  page: 4
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 80TTA - Interest on savings
+    bbox: [75.7, 703.5, 172.9, 711.7]
+  region: [477.0, 702.0, 581.0, 718.0]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: total_deductions
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total deductions
+    bbox: [75.7, 181.1, 134.6, 189.3]
+  region: [477.0, 179.6, 581.0, 195.6]
+  region_offset: [401.3, -1.5, 505.3, 14.5]
+- name: total_income
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Income
+    bbox: [48.1, 211.6, 94.2, 219.9]
+  region: [477.0, 210.1, 581.0, 226.1]
+  region_offset: [428.9, -1.5, 532.9, 14.5]
+- name: tax_on_total_income
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Tax payable on total income
+    bbox: [76.1, 470.4, 177.1, 478.6]
+  region: [477.0, 468.9, 581.0, 484.9]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: rebate_87a
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Rebate u/s 87A
+    bbox: [76.1, 491.7, 130.3, 499.9]
+  region: [477.0, 490.2, 581.0, 506.2]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: tax_after_rebate
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Tax payable after Rebate
+    bbox: [76.1, 512.9, 166.0, 521.2]
+  region: [477.0, 511.4, 581.0, 527.4]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: cess
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Health and education Cess
+    bbox: [76.1, 534.2, 171.3, 542.4]
+  region: [477.0, 532.7, 581.0, 548.7]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: relief_89
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Relief u/s 89
+    bbox: [76.1, 576.7, 120.2, 585.0]
+  region: [477.0, 575.2, 581.0, 591.2]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: interest_234a
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Interest u/s 234A
+    bbox: [76.1, 619.3, 137.0, 627.5]
+  region: [477.0, 617.8, 581.0, 633.8]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: interest_234b
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Interest u/s 234B
+    bbox: [76.1, 640.5, 137.0, 648.8]
+  region: [477.0, 639.0, 581.0, 655.0]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: interest_234c
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Interest u/s 234C
+    bbox: [76.1, 661.8, 137.1, 670.1]
+  region: [477.0, 660.3, 581.0, 676.3]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: fee_234f
+  page: 5
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Fee u/s 234F
+    bbox: [76.1, 683.1, 121.5, 691.3]
+  region: [477.0, 681.6, 581.0, 697.6]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: total_tax_fee_interest
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Tax, Fee and Interest
+    bbox: [76.1, 88.5, 171.5, 96.7]
+  region: [477.0, 87.0, 581.0, 103.0]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: advance_tax
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Advance Tax Paid
+    bbox: [76.1, 110.2, 159.1, 118.4]
+  region: [477.0, 108.7, 581.0, 124.7]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: self_assessment_tax
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Self-Assessment Tax Paid
+    bbox: [76.1, 131.4, 186.9, 139.7]
+  region: [477.0, 129.9, 581.0, 145.9]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: tds_claimed
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total TDS Claimed
+    bbox: [76.1, 152.7, 141.6, 161.0]
+  region: [477.0, 151.2, 581.0, 167.2]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: tcs_claimed
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total TCS Claimed
+    bbox: [76.1, 174.0, 141.1, 182.2]
+  region: [477.0, 172.5, 581.0, 188.5]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: total_taxes_paid
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Taxes Paid
+    bbox: [76.1, 195.2, 134.3, 203.5]
+  region: [477.0, 193.7, 581.0, 209.7]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: amount_payable
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Amount payable
+    bbox: [76.1, 216.5, 134.4, 224.8]
+  region: [477.0, 215.0, 581.0, 231.0]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: refund
+  page: 6
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Refund
+    bbox: [76.1, 238.2, 101.3, 246.5]
+  region: [477.0, 236.7, 581.0, 252.7]
+  region_offset: [400.9, -1.5, 504.9, 14.5]
+- name: bank_accounts
+  page: 6
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: IFS Code of the Bank Name of the Bank Account Number Type of account
+    bbox: [65.7, 297.1, 445.8, 305.4]
+  region: [36.0, 291.2, 578.0, 386.7]
+  region_offset: [-29.7, -6.0, 512.3, 89.6]
+  columns:
+  - name: sl
+    x0: -37.7
+    x1: -10.7
+    type: text
+  - name: ifsc
+    x0: -10.7
+    x1: 89.3
+    type: text
+  - name: bank_name
+    x0: 89.3
+    x1: 214.3
+    type: text
+  - name: account_number
+    x0: 214.3
+    x1: 296.3
+    type: text
+  - name: account_type
+    x0: 296.3
+    x1: 404.3
+    type: text
+  - name: refund_credit
+    x0: 404.3
+    x1: 512.3
+    type: text
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+  - 'Note:'
+- name: tds_salary
+  page: 10
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: Sl. TAN of the Deductor Name of Deductor Income chargeable under Total tax deducted
+    bbox: [37.6, 206.8, 540.5, 219.0]
+  region: [35.6, 204.8, 578.0, 274.6]
+  region_offset: [-2.0, -2.0, 540.4, 67.9]
+  columns:
+  - name: sl
+    x0: -9.6
+    x1: 17.4
+    type: text
+  - name: tan
+    x0: 17.4
+    x1: 144.4
+    type: text
+  - name: deductor
+    x0: 144.4
+    x1: 357.4
+    type: text
+  - name: income_salaries
+    x0: 357.4
+    x1: 440.4
+    type: number
+  - name: tds
+    x0: 440.4
+    x1: 540.4
+    type: number
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+- name: tds_salary_total
+  page: 10
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total
+    bbox: [29.1, 280.3, 46.9, 288.6]
+  region: [477.0, 278.8, 581.0, 294.8]
+  region_offset: [447.9, -1.5, 551.9, 14.5]
+- name: tds_other_total
+  page: 10
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total
+    bbox: [29.1, 430.1, 46.9, 438.3]
+  region: [477.0, 428.6, 581.0, 444.6]
+  region_offset: [447.9, -1.5, 551.9, 14.5]
+options:
+  multi_form: true
+checks:
+- net_salary = gross_salary - exempt_allowances within 1
+- income_salaries = net_salary - deductions_16 within 1
+- total_income = gross_total_income - total_deductions within 10
+- tax_after_rebate = tax_on_total_income - rebate_87a within 1
+- total_taxes_paid = advance_tax + self_assessment_tax + tds_claimed + tcs_claimed within 1
+- refund - amount_payable = total_taxes_paid - total_tax_fee_interest within 10
+- tds_claimed = tds_salary_total + tds_other_total within 1
+- range standard_deduction 0..75000
+- range ded_80c 0..150000
+- unique ack_number

@@ -1,0 +1,210 @@
+# itr_acknowledgement: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: itr_acknowledgement
+  description: 'Income tax return acknowledgement downloaded from the e-filing portal (any ITR form):
+    taxpayer details, total income, tax, taxes paid, refund or payable, filing and verification.'
+  created: '2026-11-15T12:24:39'
+  builder: DocExtract 1.0.2 (AdRaw App Studio)
+  sample_file: itr_acknowledgement_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 1
+  page_size: [595.0, 842.0]
+  keywords:
+  - Assessment
+  - 'Date of filing :'
+  - PAN
+  - Name
+  - Address
+  - Status
+  - Form Number
+  - Filed u/s
+  - e-Filing Acknowledgement Number
+  - Current Year business loss, if any
+  - Total Income
+  - Net tax payable
+  - Interest and Fee Payable
+  - Total tax, interest and Fee payable
+  - Taxes Paid
+  - (+) Tax Payable /(-) Refundable
+  - transmitted on
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: assessment_year
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Assessment
+    bbox: [495.2, 60.3, 552.8, 71.5]
+  region: [489.0, 86.5, 578.0, 104.5]
+  region_offset: [-6.2, 26.2, 82.8, 44.2]
+- name: date_of_filing
+  page: 1
+  type: date
+  required: true
+  pattern: null
+  anchor:
+    text: 'Date of filing :'
+    bbox: [420.2, 28.4, 498.1, 39.6]
+  region: [499.1, 26.9, 578.0, 42.9]
+  region_offset: [78.9, -1.5, 157.8, 14.5]
+- name: pan
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PAN
+    bbox: [35.8, 116.6, 51.8, 125.7]
+  region: [117.0, 115.1, 303.0, 131.1]
+  region_offset: [81.2, -1.5, 267.2, 14.5]
+- name: name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Name
+    bbox: [35.8, 140.8, 59.0, 149.9]
+  region: [117.0, 139.3, 578.0, 155.3]
+  region_offset: [81.2, -1.5, 542.2, 14.5]
+- name: address
+  page: 1
+  type: multiline
+  required: false
+  pattern: null
+  anchor:
+    text: Address
+    bbox: [35.8, 169.6, 67.4, 178.7]
+  region: [117.0, 160.5, 578.0, 186.5]
+  region_offset: [81.2, -9.1, 542.2, 16.9]
+- name: status
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Status
+    bbox: [35.8, 198.5, 60.8, 207.7]
+  region: [117.0, 197.0, 301.0, 213.0]
+  region_offset: [81.2, -1.5, 265.2, 14.5]
+- name: form_number
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Form Number
+    bbox: [304.1, 198.5, 358.4, 207.7]
+  region: [475.0, 197.0, 578.0, 213.0]
+  region_offset: [170.9, -1.5, 273.9, 14.5]
+- name: filed_us
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Filed u/s
+    bbox: [35.8, 222.7, 68.7, 231.9]
+  region: [117.0, 221.2, 303.0, 237.2]
+  region_offset: [81.2, -1.5, 267.2, 14.5]
+- name: ack_number
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: e-Filing Acknowledgement Number
+    bbox: [304.1, 222.7, 442.3, 231.9]
+  region: [475.0, 221.2, 583.0, 237.2]
+  region_offset: [170.9, -1.5, 278.9, 14.5]
+- name: current_year_business_loss
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Current Year business loss, if any
+    bbox: [69.6, 247.5, 201.0, 256.6]
+  region: [497.0, 246.0, 578.0, 262.0]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: total_income
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total Income
+    bbox: [69.6, 271.7, 120.7, 280.8]
+  region: [497.0, 270.2, 578.0, 286.2]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: net_tax_payable
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Net tax payable
+    bbox: [69.6, 344.2, 132.2, 353.4]
+  region: [497.0, 342.7, 578.0, 358.7]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: interest_and_fee
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Interest and Fee Payable
+    bbox: [69.6, 368.4, 167.6, 377.5]
+  region: [497.0, 366.9, 578.0, 382.9]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: total_tax_interest_fee
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Total tax, interest and Fee payable
+    bbox: [69.6, 392.6, 207.5, 401.7]
+  region: [497.0, 391.1, 578.0, 407.1]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: taxes_paid
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Taxes Paid
+    bbox: [69.6, 416.7, 112.0, 425.9]
+  region: [497.0, 415.2, 578.0, 431.2]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: tax_payable_or_refund
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (+) Tax Payable /(-) Refundable
+    bbox: [69.6, 440.9, 194.1, 450.1]
+  region: [497.0, 439.4, 578.0, 455.4]
+  region_offset: [427.4, -1.5, 508.4, 14.5]
+- name: transmitted_on
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: transmitted on
+    bbox: [230.7, 620.7, 303.0, 629.9]
+  region: [325.0, 619.2, 465.0, 635.2]
+  region_offset: [94.3, -1.5, 234.3, 14.5]
+options:
+  multi_form: true
+checks:
+- total_tax_interest_fee = net_tax_payable + interest_and_fee
+- tax_payable_or_refund = total_tax_interest_fee - taxes_paid within 5
+- unique ack_number

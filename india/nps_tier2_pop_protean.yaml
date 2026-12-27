@@ -1,0 +1,232 @@
+# nps_tier2_pop_protean: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: nps_tier2_pop_protean
+  description: 'NPS Transaction Statement, Tier II (and Tier II Tax Saver) opened through a POP, from
+    the Protean CRA site: subscriber details, POP details, investment summary and contributions.'
+  created: '2026-11-15T16:36:02'
+  builder: DocExtract 1.0.2 (AdRaw App Studio)
+  sample_file: nps_tier2_pop_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 4
+  page_size: [595.3, 841.9]
+  keywords:
+  - NPS TRANSACTION STATEMENT
+  - 'Statement Generation Date:'
+  - PRAN
+  - Registration Date
+  - Subscriber Name
+  - POP-SP Reg No
+  - POP-SP Name
+  - POP Reg No
+  - POP Name
+  - (A)
+  - No of Contributions
+  - (B)
+  - (C)
+  - D=(A-B)+C
+  - (XIRR)
+  - Date Particulars Uploaded By
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: statement_period
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: NPS TRANSACTION STATEMENT
+    bbox: [394.6, 73.6, 554.4, 84.6]
+  region: [367.0, 84.1, 573.0, 99.1]
+  region_offset: [-27.6, 10.5, 178.4, 25.5]
+- name: generated_on
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: 'Statement Generation Date:'
+    bbox: [379.7, 101.0, 471.3, 108.7]
+  region: [472.3, 99.5, 578.0, 115.5]
+  region_offset: [92.6, -1.5, 198.3, 14.5]
+- name: pran
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PRAN
+    bbox: [36.2, 149.0, 53.2, 155.7]
+  region: [137.0, 147.5, 298.0, 163.5]
+  region_offset: [100.8, -1.5, 261.8, 14.5]
+- name: registration_date
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Registration Date
+    bbox: [302.5, 149.0, 351.9, 155.7]
+  region: [375.0, 147.5, 573.0, 163.5]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: subscriber_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Subscriber Name
+    bbox: [36.2, 161.8, 85.3, 168.4]
+  region: [137.0, 160.3, 298.0, 176.3]
+  region_offset: [100.8, -1.5, 261.8, 14.5]
+- name: pop_sp_reg_no
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: POP-SP Reg No
+    bbox: [302.5, 200.8, 347.6, 207.4]
+  region: [375.0, 199.3, 573.0, 215.3]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: pop_sp_name
+  page: 1
+  type: multiline
+  required: false
+  pattern: null
+  anchor:
+    text: POP-SP Name
+    bbox: [302.5, 213.4, 342.9, 220.0]
+  region: [375.0, 211.9, 573.0, 230.9]
+  region_offset: [72.5, -1.5, 270.5, 17.5]
+- name: pop_reg_no
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: POP Reg No
+    bbox: [302.5, 266.3, 337.6, 272.9]
+  region: [375.0, 264.8, 573.0, 280.8]
+  region_offset: [72.5, -1.5, 270.5, 14.5]
+- name: pop_name
+  page: 1
+  type: multiline
+  required: false
+  pattern: null
+  anchor:
+    text: POP Name
+    bbox: [302.5, 278.9, 333.0, 285.5]
+  region: [375.0, 277.4, 573.0, 296.4]
+  region_offset: [72.5, -1.5, 270.5, 17.5]
+- name: holdings_value
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (A)
+    bbox: [65.9, 597.0, 74.1, 603.7]
+  region: [35.0, 603.2, 115.0, 627.2]
+  region_offset: [-30.9, 6.2, 49.1, 30.2]
+- name: no_of_contributions
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: No of Contributions
+    bbox: [121.3, 579.6, 177.3, 586.3]
+  region: [97.0, 585.8, 188.0, 639.8]
+  region_offset: [-24.3, 6.2, 66.7, 60.2]
+- name: total_contribution
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (B)
+    bbox: [217.4, 597.0, 225.6, 603.7]
+  region: [187.0, 603.2, 265.0, 627.2]
+  region_offset: [-30.4, 6.2, 47.6, 30.2]
+- name: total_withdrawal
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: (C)
+    bbox: [293.4, 597.0, 301.6, 603.7]
+  region: [263.0, 603.2, 343.0, 627.2]
+  region_offset: [-30.4, 6.2, 49.6, 30.2]
+- name: notional_gain
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: D=(A-B)+C
+    bbox: [358.8, 597.0, 389.0, 603.7]
+  region: [341.0, 603.2, 415.0, 627.2]
+  region_offset: [-17.8, 6.2, 56.2, 30.2]
+- name: xirr
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: (XIRR)
+    bbox: [440.5, 579.6, 458.7, 586.3]
+  region: [497.0, 566.1, 568.0, 602.1]
+  region_offset: [56.5, -13.5, 127.5, 22.5]
+- name: contributions
+  page: 2
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: Date Particulars Uploaded By
+    bbox: [46.3, 110.9, 324.9, 117.5]
+  region: [44.3, 108.9, 565.0, 143.3]
+  region_offset: [-2.0, -2.0, 518.7, 32.4]
+  columns:
+  - name: date
+    x0: -7.3
+    x1: 28.7
+    type: date
+  - name: particulars
+    x0: 28.7
+    x1: 171.7
+    type: text
+  - name: uploaded_by
+    x0: 171.7
+    x1: 348.7
+    type: text
+  - name: employee_contribution
+    x0: 348.7
+    x1: 405.7
+    type: number
+  - name: employer_contribution
+    x0: 405.7
+    x1: 461.7
+    type: number
+  - name: total
+    x0: 461.7
+    x1: 519.7
+    type: number
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+options:
+  multi_form: true
+checks:
+- notional_gain = holdings_value - total_contribution + total_withdrawal within 1

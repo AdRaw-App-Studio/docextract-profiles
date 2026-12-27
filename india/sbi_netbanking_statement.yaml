@@ -1,0 +1,154 @@
+# sbi_netbanking_statement: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: sbi_netbanking_statement
+  description: 'SBI savings/deposit account statement from OnlineSBI (Account Statement page saved as
+    PDF): account and branch details, every transaction, closing balance. One form per account.'
+  created: '2026-11-15T16:37:35'
+  builder: DocExtract 1.0.2 (AdRaw App Studio)
+  sample_file: sbi_netbanking_statement_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 4
+  page_size: [595.0, 842.0]
+  keywords:
+  - Name of the Account Holder
+  - Branch Name
+  - Branch Code
+  - MICR Code
+  - IFSC Code
+  - Date Transaction Reference Ref.No./Chq.No. Credit Debit Balance
+  - Your Closing Balance on
+  - Visit https://sbi.co.in
+  min_score: 0.6
+  custom_keywords: true
+fields:
+- name: account_holder
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Name of the Account Holder
+    bbox: [30.0, 230.2, 130.5, 241.2]
+  region: [315.0, 228.7, 593.0, 244.7]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: mode_of_operation
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Mode of Operation
+    bbox: [30.0, 317.7, 96.3, 328.7]
+  region: [315.0, 316.2, 593.0, 332.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: branch_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Branch Name
+    bbox: [30.0, 332.7, 78.9, 343.7]
+  region: [315.0, 331.2, 593.0, 347.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: branch_code
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Branch Code
+    bbox: [30.0, 347.7, 76.7, 358.7]
+  region: [315.0, 346.2, 593.0, 362.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: micr_code
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: MICR Code
+    bbox: [30.0, 362.7, 71.8, 373.7]
+  region: [315.0, 361.2, 593.0, 377.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: ifsc_code
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: IFSC Code
+    bbox: [30.0, 377.7, 69.6, 388.7]
+  region: [315.0, 376.2, 593.0, 392.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: available_balance
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: Available Balance
+    bbox: [30.0, 406.7, 93.6, 417.7]
+  region: [315.0, 405.2, 593.0, 421.2]
+  region_offset: [285.0, -1.5, 563.0, 14.5]
+- name: transactions
+  page: 1
+  type: table
+  required: true
+  pattern: null
+  anchor:
+    text: Date Transaction Reference Ref.No./Chq.No. Credit Debit Balance
+    bbox: [24.4, 461.3, 568.1, 475.0]
+  region: [22.4, 459.3, 592.0, 535.7]
+  region_offset: [-2.0, -2.0, 567.6, 74.4]
+  columns:
+  - name: date
+    x0: -2.0
+    x1: 35.6
+    type: date
+  - name: transaction_reference
+    x0: 35.6
+    x1: 268.6
+    type: text
+  - name: refnochqno
+    x0: 268.6
+    x1: 350.6
+    type: text
+  - name: credit
+    x0: 350.6
+    x1: 420.6
+    type: number
+  - name: debit
+    x0: 420.6
+    x1: 490.6
+    type: number
+  - name: balance
+    x0: 490.6
+    x1: 560.6
+    type: number
+  stop_words:
+  - Total
+  - Subtotal
+  - Sub total
+  - Grand total
+  - Amount due
+  - Balance due
+  - Closing balance
+  - Net pay
+  - Total emolument
+- name: closing_balance
+  page: 3
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: Your Closing Balance on
+    bbox: [12.0, 295.7, 100.0, 306.7]
+  region: [147.0, 294.2, 333.0, 310.2]
+  region_offset: [135.0, -1.5, 321.0, 14.5]
+options:
+  multi_form: true
+checks:
+- count(transactions) >= 1
