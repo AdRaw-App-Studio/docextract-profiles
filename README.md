@@ -35,6 +35,16 @@ All of these except the IRCTC ticket are already in the app, under **File > Read
 
 Layouts change from year to year, so test a profile on one PDF before you rely on it. DocExtract marks the values it isn't sure about.
 
+## Share your profile
+
+Made a profile for a form that others get too? Send it in, and I'll add it here after checking it.
+
+1. **Check it for private details.** Open your `.yaml` file in Notepad and look at `sample_file`, `description` and the `keywords` list near the top. A file name or a page heading can hold someone's name or a company. Change `sample_file` to `sample.pdf` and delete any keyword that isn't printed on every copy of the form.
+2. **Send it.** [Open an issue](https://github.com/AdRaw-App-Studio/docextract-profiles/issues/new), name the form and paste the text of the file. If you know GitHub, a pull request is welcome too.
+3. **No GitHub account?** Paste it in a post on [r/DocExtractCommunity](https://www.reddit.com/r/DocExtractCommunity/) and I'll add it for you.
+
+Send only the profile, never the PDF. By sending it, you agree that it can be published here for anyone to use.
+
 ## Ask for a profile, or report a problem
 
 Post in [r/DocExtractCommunity](https://www.reddit.com/r/DocExtractCommunity/) or open an issue here. Please never upload a real document, and blank out personal details in screenshots.
