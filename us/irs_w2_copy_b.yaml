@@ -1,0 +1,242 @@
+# irs_w2_copy_b: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: irs_w2_copy_b
+  description: IRS Form W-2 Wage and Tax Statement (official IRS layout, Copy B/C/2). Reads the top copy
+    on each page.
+  created: '2026-11-13T20:33:37'
+  builder: DocExtract 1.0.1 (AdRaw App Studio)
+  sample_file: irs_w2_copy_b_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 1
+  page_size: [612.0, 792.0]
+  keywords:
+  - a Employee’s social security number
+  - b Employer identification number (EIN)
+  - c Employer’s name, address, and ZIP code
+  - d Control number
+  - e Employee’s first name and initial
+  - Last name
+  - 1 Wages, tips, other compensation
+  - 2 Federal income tax withheld
+  - 3 Social security wages
+  - 4 Social security tax withheld
+  - 5 Medicare wages and tips
+  - 6 Medicare tax withheld
+  - 12a See instructions for box 12
+  - 15 State
+  - Employer’s state ID number
+  - 16 State wages, tips, etc.
+  - 17 State income tax
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: employee_ssn
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: a Employee’s social security number
+    bbox: [157.2, 37.2, 274.0, 45.5]
+  region: [188.1, 47.8, 276.0, 61.7]
+  region_offset: [30.9, 10.6, 118.8, 24.6]
+- name: employer_ein
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: b Employer identification number (EIN)
+    bbox: [42.0, 61.2, 164.3, 69.5]
+  region: [159.8, 71.8, 320.0, 85.7]
+  region_offset: [117.8, 10.6, 278.0, 24.6]
+- name: employer_name_address
+  page: 1
+  type: multiline
+  required: true
+  pattern: null
+  anchor:
+    text: c Employer’s name, address, and ZIP code
+    bbox: [42.0, 85.2, 179.2, 93.5]
+  region: [37.0, 93.6, 320.0, 126.6]
+  region_offset: [-5.0, 8.5, 278.0, 41.5]
+- name: control_number
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: d Control number
+    bbox: [42.0, 157.2, 99.2, 165.5]
+  region: [170.0, 167.8, 320.0, 181.7]
+  region_offset: [128.0, 10.6, 278.0, 24.6]
+- name: employee_first_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: e Employee’s first name and initial
+    bbox: [42.0, 181.2, 151.0, 189.5]
+  region: [37.0, 191.8, 160.0, 205.7]
+  region_offset: [-5.0, 10.6, 118.0, 24.6]
+- name: employee_last_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Last name
+    bbox: [176.8, 181.3, 209.5, 189.5]
+  region: [172.8, 191.8, 300.0, 205.7]
+  region_offset: [-4.0, 10.5, 123.2, 24.4]
+- name: box1_wages
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 1 Wages, tips, other compensation
+    bbox: [338.7, 61.2, 442.7, 69.5]
+  region: [411.0, 71.8, 452.6, 85.7]
+  region_offset: [72.3, 10.6, 113.9, 24.6]
+- name: box2_federal_tax
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 2 Federal income tax withheld
+    bbox: [461.1, 61.2, 558.9, 69.5]
+  region: [533.4, 71.8, 575.0, 85.7]
+  region_offset: [72.3, 10.6, 113.9, 24.6]
+- name: box3_ss_wages
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 3 Social security wages
+    bbox: [338.7, 85.2, 416.3, 93.5]
+  region: [412.0, 95.8, 453.6, 109.7]
+  region_offset: [73.3, 10.6, 114.9, 24.6]
+- name: box4_ss_tax
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 4 Social security tax withheld
+    bbox: [461.1, 85.2, 556.3, 93.5]
+  region: [537.9, 95.8, 575.0, 109.7]
+  region_offset: [76.8, 10.6, 113.9, 24.6]
+- name: box5_medicare_wages
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 5 Medicare wages and tips
+    bbox: [338.7, 109.2, 427.0, 117.5]
+  region: [412.0, 119.8, 453.6, 133.7]
+  region_offset: [73.3, 10.6, 114.9, 24.6]
+- name: box6_medicare_tax
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 6 Medicare tax withheld
+    bbox: [461.1, 109.2, 539.8, 117.5]
+  region: [537.9, 119.8, 575.0, 133.7]
+  region_offset: [76.8, 10.6, 113.9, 24.6]
+- name: box12a
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 12a See instructions for box 12
+    bbox: [457.6, 181.2, 555.5, 189.5]
+  region: [469.8, 191.8, 575.0, 205.7]
+  region_offset: [12.2, 10.6, 117.4, 24.6]
+- name: box12b
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 12b
+    bbox: [457.6, 205.2, 469.7, 213.5]
+  region: [469.8, 215.8, 575.0, 229.7]
+  region_offset: [12.2, 10.6, 117.4, 24.5]
+- name: box12c
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 12c
+    bbox: [457.6, 229.2, 469.4, 237.5]
+  region: [469.8, 239.8, 575.0, 253.7]
+  region_offset: [12.2, 10.6, 117.4, 24.5]
+- name: box12d
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 12d
+    bbox: [457.6, 253.2, 469.7, 261.5]
+  region: [469.8, 263.8, 575.0, 277.7]
+  region_offset: [12.2, 10.6, 117.4, 24.5]
+- name: box15_state
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: 15 State
+    bbox: [38.0, 289.2, 63.0, 297.5]
+  region: [41.9, 299.8, 60.0, 313.7]
+  region_offset: [3.9, 10.6, 22.0, 24.6]
+- name: box15_state_id
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Employer’s state ID number
+    bbox: [70.8, 685.3, 157.8, 693.5]
+  region: [106.1, 695.8, 165.0, 709.7]
+  region_offset: [35.3, 10.5, 94.2, 24.4]
+- name: box16_state_wages
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 16 State wages, tips, etc.
+    bbox: [197.4, 289.2, 278.7, 297.5]
+  region: [239.2, 299.8, 280.8, 313.7]
+  region_offset: [41.8, 10.6, 83.4, 24.6]
+- name: box17_state_tax
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: 17 State income tax
+    bbox: [283.8, 289.2, 348.4, 297.5]
+  region: [322.9, 299.8, 360.0, 313.7]
+  region_offset: [39.1, 10.6, 76.2, 24.6]
+options:
+  multi_form: true
+checks:
+- box4_ss_tax = box3_ss_wages * 0.062 within 1
+- box6_medicare_tax >= box5_medicare_wages * 0.0145 - 1
+- range box3_ss_wages 0..184500
+- box1_wages <= box5_medicare_wages
+- unique control_number

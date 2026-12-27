@@ -1,0 +1,102 @@
+# irs_w9_2024: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: irs_w9_2024
+  description: IRS Form W-9 Request for Taxpayer Identification Number (Rev. March 2024), page 1.
+  created: '2026-11-13T20:33:12'
+  builder: DocExtract 1.0.1 (AdRaw App Studio)
+  sample_file: irs_w9_2024_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 1
+  page_size: [612.0, 792.0]
+  keywords:
+  - Before you begin. For guidance related to the purpose of Form W-9, see Purpose of Form, below.
+  - Internal Revenue Service Go to www.irs.gov/FormW9 for instructions and the latest information.
+  - Department of the Treasury send to the IRS.
+  - (Rev. March 2024) Identification Number and Certification requester. Do not
+  - Form
+  - W-9 Request for Taxpayer Give form to the
+  - Name of entity/individual.
+  - Business name/disregarded entity name,
+  - Address (number, street,
+  - City, state, and ZIP code
+  - Social security number
+  - Employer identification number
+  - Date
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Name of entity/individual.
+    bbox: [73.3, 97.3, 152.8, 105.5]
+  region: [57.6, 118.2, 560.0, 133.5]
+  region_offset: [-15.7, 20.9, 486.7, 36.2]
+- name: business_name
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Business name/disregarded entity name,
+    bbox: [73.3, 133.3, 201.1, 141.5]
+  region: [55.0, 138.5, 563.0, 155.5]
+  region_offset: [-18.3, 5.2, 489.7, 22.2]
+- name: address
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Address (number, street,
+    bbox: [73.3, 277.3, 150.6, 285.5]
+  region: [57.6, 286.2, 330.0, 301.5]
+  region_offset: [-15.7, 8.9, 256.7, 24.2]
+- name: city_state_zip
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: City, state, and ZIP code
+    bbox: [73.3, 301.3, 150.8, 309.5]
+  region: [57.6, 310.2, 330.0, 325.5]
+  region_offset: [-15.7, 8.9, 256.7, 24.2]
+- name: ssn
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Social security number
+    bbox: [421.6, 360.2, 498.2, 368.5]
+  region: [411.0, 368.5, 583.0, 399.5]
+  region_offset: [-10.6, 8.3, 161.4, 39.3]
+- name: ein
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Employer identification number
+    bbox: [421.6, 408.2, 526.2, 416.5]
+  region: [411.0, 416.5, 569.0, 447.5]
+  region_offset: [-10.6, 8.3, 147.4, 39.3]
+- name: signed_date
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Date
+    bbox: [385.6, 589.2, 401.3, 597.5]
+  region: [437.0, 583.8, 560.0, 600.5]
+  region_offset: [51.4, -5.4, 174.4, 11.3]
+options:
+  multi_form: true
+checks: []

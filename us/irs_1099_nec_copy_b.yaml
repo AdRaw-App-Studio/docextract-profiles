@@ -1,0 +1,152 @@
+# irs_1099_nec_copy_b: DocExtract profile (AdRaw App Studio). Layout only, no personal data.
+schema_version: 1
+profile:
+  name: irs_1099_nec_copy_b
+  description: IRS Form 1099-NEC Nonemployee Compensation (official IRS layout, Copy B).
+  created: '2026-11-13T20:33:07'
+  builder: DocExtract 1.0.1 (AdRaw App Studio)
+  sample_file: irs_1099_nec_copy_b_sample.pdf
+  units: pt, origin top-left
+fingerprint:
+  page_count: 1
+  page_size: [612.0, 792.0]
+  keywords:
+  - CORRECTED (if checked)
+  - PAYER’S name
+  - PAYER’S TIN
+  - RECIPIENT’S TIN
+  - RECIPIENT’S name
+  - Street address
+  - City or town
+  - Account number (see instructions)
+  - 1a Nonemployee compensation
+  - 4 Federal income tax withheld
+  min_score: 0.6
+  custom_keywords: false
+fields:
+- name: payer_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PAYER’S name
+    bbox: [54.4, 37.3, 102.9, 45.5]
+  region: [51.4, 45.6, 290.0, 59.6]
+  region_offset: [-3.0, 8.3, 235.6, 22.3]
+- name: payer_tin
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: PAYER’S TIN
+    bbox: [54.4, 145.3, 96.4, 153.5]
+  region: [87.8, 161.8, 190.0, 175.7]
+  region_offset: [33.4, 16.5, 135.6, 30.4]
+- name: recipient_tin
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: RECIPIENT’S TIN
+    bbox: [176.8, 145.3, 231.8, 153.5]
+  region: [206.1, 161.8, 290.0, 175.7]
+  region_offset: [29.3, 16.5, 113.2, 30.4]
+- name: recipient_name
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: RECIPIENT’S name
+    bbox: [55.4, 181.3, 116.8, 189.5]
+  region: [51.4, 189.6, 290.0, 203.6]
+  region_offset: [-4.0, 8.3, 234.6, 22.3]
+- name: recipient_street
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: Street address
+    bbox: [54.4, 217.3, 100.3, 225.5]
+  region: [51.4, 227.8, 250.0, 241.7]
+  region_offset: [-3.0, 10.5, 195.6, 24.4]
+- name: recipient_city
+  page: 1
+  type: text
+  required: true
+  pattern: null
+  anchor:
+    text: City or town
+    bbox: [54.4, 241.3, 92.4, 249.5]
+  region: [51.4, 251.8, 290.0, 265.7]
+  region_offset: [-3.0, 10.5, 235.6, 24.4]
+- name: account_number
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: Account number (see instructions)
+    bbox: [54.4, 325.3, 161.2, 333.5]
+  region: [157.4, 341.8, 290.0, 355.7]
+  region_offset: [103.0, 16.5, 235.6, 30.4]
+- name: box1a_nec
+  page: 1
+  type: number
+  required: true
+  pattern: null
+  anchor:
+    text: 1a Nonemployee compensation
+    bbox: [299.2, 109.2, 398.9, 117.5]
+  region: [454.2, 131.8, 495.8, 145.7]
+  region_offset: [155.0, 22.6, 196.6, 36.6]
+- name: box4_federal_tax
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: Federal income tax withheld
+    bbox: [308.9, 289.3, 397.0, 297.5]
+  region: [454.2, 311.8, 495.8, 325.7]
+  region_offset: [145.3, 22.5, 186.9, 36.4]
+- name: box5_state_tax
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: State tax withheld
+    bbox: [308.9, 325.3, 365.2, 333.5]
+  region: [318.0, 335.8, 396.0, 349.7]
+  region_offset: [9.1, 10.5, 87.1, 24.4]
+- name: box6_state_id
+  page: 1
+  type: text
+  required: false
+  pattern: null
+  anchor:
+    text: State/Payer’s state no.
+    bbox: [409.7, 325.3, 481.0, 333.5]
+  region: [400.0, 335.8, 498.0, 349.7]
+  region_offset: [-9.7, 10.5, 88.3, 24.4]
+- name: box7_state_income
+  page: 1
+  type: number
+  required: false
+  pattern: null
+  anchor:
+    text: State income
+    bbox: [510.5, 325.3, 551.9, 333.5]
+  region: [518.0, 335.8, 578.0, 349.7]
+  region_offset: [7.5, 10.5, 67.5, 24.4]
+options:
+  multi_form: true
+checks:
+- box4_federal_tax <= box1a_nec * 0.24 + 1
+- range box1a_nec 600..10000000
+- unique account_number
